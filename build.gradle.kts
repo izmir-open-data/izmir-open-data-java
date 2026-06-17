@@ -1,16 +1,20 @@
 plugins {
     id("java")
     id("maven-publish")
+    id("signing")
     id("com.diffplug.spotless") version "6.25.0"
     id("checkstyle")
 }
 
-group = "com.atacanymc.izmir.opendata"
-version = "1.0.0-SNAPSHOT"
+group = "com.atacan.izmir.opendata"
+val refName = System.getenv("GITHUB_REF_NAME") ?: "1.0.0-SNAPSHOT"
+version = if (refName.startsWith("v")) refName.substring(1) else refName
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
     targetCompatibility = JavaVersion.VERSION_17
+    withSourcesJar()
+    withJavadocJar()
 }
 
 repositories {
@@ -68,4 +72,67 @@ spotless {
 checkstyle {
     toolVersion = "10.12.5"
     configFile = file("config/checkstyle/checkstyle.xml")
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("mavenJava") {
+            from(components["java"])
+
+            pom {
+                name.set("Izmir Open Data Java SDK")
+                description.set("Asynchronous Java Client for Izmir Metropolitan Municipality Open Data Portal")
+                url.set("https://github.com/atacanymc/izmir-open-data-java")
+
+                licenses {
+                    license {
+                        name.set("The Apache License, Version 2.0")
+                        url.set("http://www.apache.org/licenses/LICENSE-2.0.txt")
+                    }
+                }
+
+                developers {
+                    developer {
+                        id.set("atacanymc")
+                        name.set("Ata Can")
+                    }
+                }
+
+                scm {
+                    connection.set("scm:git:git://github.com/atacanymc/izmir-open-data-java.git")
+                    developerConnection.set("scm:git:ssh://github.com:atacanymc/izmir-open-data-java.git")
+                    url.set("https://github.com/atacanymc/izmir-open-data-java/")
+                }
+            }
+        }
+    }
+
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/atacanymc/izmir-open-data-java")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("GITHUB_TOKEN")
+            }
+        }
+    }
+}
+
+signing {
+    val signingKey = System.getenv("GPG_SIGNING_KEY")
+    val signingPassword = System.getenv("GPG_SIGNING_PASSWORD")
+    if (signingKey != null && signingPassword != null) {
+        useInMemoryPgpKeys(signingKey, signingPassword)
+        sign(publishing.publications["mavenJava"])
+    } else {
+        println("ℹ️ GPG_SIGNING_KEY or GPG_SIGNING_PASSWORD not set. Artifacts will NOT be signed.")
+    }
+}
+
+tasks.withType<Javadoc> {
+    options {
+        this as StandardJavadocDocletOptions
+        addStringOption("Xdoclint:none", "-quiet")
+    }
 }
