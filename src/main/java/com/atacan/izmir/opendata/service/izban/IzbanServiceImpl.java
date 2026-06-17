@@ -7,20 +7,19 @@ import java.util.concurrent.CompletableFuture;
 
 public class IzbanServiceImpl implements IzbanService {
 
-    private final ApiClient apiClient;
+  private final ApiClient apiClient;
 
-    public IzbanServiceImpl(ApiClient apiClient) {
-        this.apiClient = apiClient;
-    }
+  public IzbanServiceImpl(ApiClient apiClient) {
+    this.apiClient = apiClient;
+  }
 
-    @Override
-    public Object getIstasyonList() {
-        return apiClient.get("/izban/istasyonlar", new TypeReference<Object>() {});
-    }
+  @Override
+  public Object getIstasyonList() {
+    return apiClient.get("/izban/istasyonlar", new TypeReference<Object>() {});
+  }
 
-    @Override
-    public CompletableFuture<Object> getIstasyonListAsync() {
-        return apiClient.getAsync("/izban/istasyonlar", new TypeReference<Object>() {});
-    }
-
+  @Override
+  public CompletableFuture<Object> getIstasyonListAsync() {
+    return apiClient.getAsync("/izban/istasyonlar", new TypeReference<Object>() {});
+  }
 }

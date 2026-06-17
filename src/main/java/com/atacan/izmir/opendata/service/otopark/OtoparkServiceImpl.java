@@ -7,22 +7,21 @@ import java.util.concurrent.CompletableFuture;
 
 public class OtoparkServiceImpl implements OtoparkService {
 
-    private final ApiClient apiClient;
+  private final ApiClient apiClient;
 
-    public OtoparkServiceImpl(ApiClient apiClient) {
-        this.apiClient = apiClient;
-    }
+  public OtoparkServiceImpl(ApiClient apiClient) {
+    this.apiClient = apiClient;
+  }
 
-    @Deprecated
-    @Override
-    public java.util.List<Object> getList() {
-        return apiClient.get("/izum/otoparklar", new TypeReference<java.util.List<Object>>() {});
-    }
+  @Deprecated
+  @Override
+  public java.util.List<Object> getList() {
+    return apiClient.get("/izum/otoparklar", new TypeReference<java.util.List<Object>>() {});
+  }
 
-    @Deprecated
-    @Override
-    public CompletableFuture<java.util.List<Object>> getListAsync() {
-        return apiClient.getAsync("/izum/otoparklar", new TypeReference<java.util.List<Object>>() {});
-    }
-
+  @Deprecated
+  @Override
+  public CompletableFuture<java.util.List<Object>> getListAsync() {
+    return apiClient.getAsync("/izum/otoparklar", new TypeReference<java.util.List<Object>>() {});
+  }
 }

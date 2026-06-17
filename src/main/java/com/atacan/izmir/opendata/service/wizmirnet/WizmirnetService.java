@@ -4,6 +4,7 @@ import com.atacan.izmir.opendata.model.common.*;
 import java.util.concurrent.CompletableFuture;
 
 public interface WizmirnetService {
-    OnemliYerWrapper<DefaultOnemliYer> getList();
-    CompletableFuture<OnemliYerWrapper<DefaultOnemliYer>> getListAsync();
+  OnemliYerWrapper<DefaultOnemliYer> getList();
+
+  CompletableFuture<OnemliYerWrapper<DefaultOnemliYer>> getListAsync();
 }

@@ -1,9 +1,11 @@
 plugins {
     id("java")
     id("maven-publish")
+    id("com.diffplug.spotless") version "6.25.0"
+    id("checkstyle")
 }
 
-group = "com.atacan.izmir.opendata"
+group = "com.atacanymc.izmir.opendata"
 version = "1.0.0-SNAPSHOT"
 
 java {
@@ -39,4 +41,15 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+spotless {
+    java {
+        googleJavaFormat()
+    }
+}
+
+checkstyle {
+    toolVersion = "10.12.5"
+    configFile = file("config/checkstyle/checkstyle.xml")
 }

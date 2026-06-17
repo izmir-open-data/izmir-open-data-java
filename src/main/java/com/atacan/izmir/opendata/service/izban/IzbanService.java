@@ -4,6 +4,7 @@ import com.atacan.izmir.opendata.model.common.*;
 import java.util.concurrent.CompletableFuture;
 
 public interface IzbanService {
-    Object getIstasyonList();
-    CompletableFuture<Object> getIstasyonListAsync();
+  Object getIstasyonList();
+
+  CompletableFuture<Object> getIstasyonListAsync();
 }

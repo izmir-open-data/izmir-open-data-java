@@ -4,6 +4,7 @@ import com.atacan.izmir.opendata.model.common.*;
 import java.util.concurrent.CompletableFuture;
 
 public interface HizmetService {
-    OnemliYerWrapper<DefaultOnemliYer> getHizmetNoktaList();
-    CompletableFuture<OnemliYerWrapper<DefaultOnemliYer>> getHizmetNoktaListAsync();
+  OnemliYerWrapper<DefaultOnemliYer> getHizmetNoktaList();
+
+  CompletableFuture<OnemliYerWrapper<DefaultOnemliYer>> getHizmetNoktaListAsync();
 }

@@ -7,20 +7,21 @@ import java.util.concurrent.CompletableFuture;
 
 public class BisimServiceImpl implements BisimService {
 
-    private final ApiClient apiClient;
+  private final ApiClient apiClient;
 
-    public BisimServiceImpl(ApiClient apiClient) {
-        this.apiClient = apiClient;
-    }
+  public BisimServiceImpl(ApiClient apiClient) {
+    this.apiClient = apiClient;
+  }
 
-    @Override
-    public OnemliYerWrapper<DefaultOnemliYer> getIstasyonList() {
-        return apiClient.get("/izulas/bisim/istasyonlar", new TypeReference<OnemliYerWrapper<DefaultOnemliYer>>() {});
-    }
+  @Override
+  public OnemliYerWrapper<DefaultOnemliYer> getIstasyonList() {
+    return apiClient.get(
+        "/izulas/bisim/istasyonlar", new TypeReference<OnemliYerWrapper<DefaultOnemliYer>>() {});
+  }
 
-    @Override
-    public CompletableFuture<OnemliYerWrapper<DefaultOnemliYer>> getIstasyonListAsync() {
-        return apiClient.getAsync("/izulas/bisim/istasyonlar", new TypeReference<OnemliYerWrapper<DefaultOnemliYer>>() {});
-    }
-
+  @Override
+  public CompletableFuture<OnemliYerWrapper<DefaultOnemliYer>> getIstasyonListAsync() {
+    return apiClient.getAsync(
+        "/izulas/bisim/istasyonlar", new TypeReference<OnemliYerWrapper<DefaultOnemliYer>>() {});
+  }
 }

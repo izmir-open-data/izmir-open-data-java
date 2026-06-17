@@ -2,9 +2,7 @@ package com.atacan.izmir.opendata.model.common;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-/**
- * Common base record representing an important location (Önemli Yer) in Izmir Open Data APIs.
- */
+/** Common base record representing an important location (Önemli Yer) in Izmir Open Data APIs. */
 public record DefaultOnemliYer(
     @JsonProperty("Id") Integer id,
     @JsonProperty("Adi") String adi,
@@ -20,5 +18,4 @@ public record DefaultOnemliYer(
     @JsonProperty("Eposta") String eposta,
     @JsonProperty("WebAdresi") String webAdresi,
     @JsonProperty("ResimUrl") String resimUrl,
-    @JsonProperty("YolTarifiKisa") String yolTarifiKisa
-) {}
+    @JsonProperty("YolTarifiKisa") String yolTarifiKisa) {}

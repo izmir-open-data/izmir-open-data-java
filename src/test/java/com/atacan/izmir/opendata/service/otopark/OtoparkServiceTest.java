@@ -1,8 +1,11 @@
 package com.atacan.izmir.opendata.service.otopark;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import com.atacan.izmir.opendata.client.ApiClient;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
 import okhttp3.OkHttpClient;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
@@ -11,40 +14,38 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
-import static org.junit.jupiter.api.Assertions.*;
-
 class OtoparkServiceTest {
 
-    private MockWebServer mockWebServer;
-    private OtoparkService service;
+  private MockWebServer mockWebServer;
+  private OtoparkService service;
 
-    @BeforeEach
-    void setUp() throws IOException {
-        mockWebServer = new MockWebServer();
-        mockWebServer.start();
-        ObjectMapper mapper = new ObjectMapper().configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-        ApiClient apiClient = new ApiClient(new OkHttpClient(), mapper, mockWebServer.url("/").toString());
-        service = new OtoparkServiceImpl(apiClient);
-    }
+  @BeforeEach
+  void setUp() throws IOException {
+    mockWebServer = new MockWebServer();
+    mockWebServer.start();
+    ObjectMapper mapper =
+        new ObjectMapper().configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+    ApiClient apiClient =
+        new ApiClient(new OkHttpClient(), mapper, mockWebServer.url("/").toString());
+    service = new OtoparkServiceImpl(apiClient);
+  }
 
-    @AfterEach
-    void tearDown() throws IOException {
-        mockWebServer.shutdown();
-    }
+  @AfterEach
+  void tearDown() throws IOException {
+    mockWebServer.shutdown();
+  }
 
-    @Test
-    void testGetList() throws Exception {
-        mockWebServer.enqueue(new MockResponse().setBody("[]").setResponseCode(200));
+  @Test
+  void testGetList() throws Exception {
+    mockWebServer.enqueue(new MockResponse().setBody("[]").setResponseCode(200));
 
-        // Call service method
-        var result = service.getList();
-        assertNotNull(result);
+    // Call service method
+    var result = service.getList();
+    assertNotNull(result);
 
-        // Verify request
-        RecordedRequest request = mockWebServer.takeRequest();
-        assertEquals("GET", request.getMethod());
-        assertEquals("/izum/otoparklar", request.getPath());
-    }
-
+    // Verify request
+    RecordedRequest request = mockWebServer.takeRequest();
+    assertEquals("GET", request.getMethod());
+    assertEquals("/izum/otoparklar", request.getPath());
+  }
 }

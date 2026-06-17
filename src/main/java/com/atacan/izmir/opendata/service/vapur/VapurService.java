@@ -4,8 +4,11 @@ import com.atacan.izmir.opendata.model.common.*;
 import java.util.concurrent.CompletableFuture;
 
 public interface VapurService {
-    Object getCalismaGunleri();
-    CompletableFuture<Object> getCalismaGunleriAsync();
-    java.util.List<Object> getIskeleList();
-    CompletableFuture<java.util.List<Object>> getIskeleListAsync();
+  Object getCalismaGunleri();
+
+  CompletableFuture<Object> getCalismaGunleriAsync();
+
+  java.util.List<Object> getIskeleList();
+
+  CompletableFuture<java.util.List<Object>> getIskeleListAsync();
 }

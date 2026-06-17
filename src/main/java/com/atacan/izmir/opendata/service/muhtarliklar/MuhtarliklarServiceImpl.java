@@ -7,20 +7,21 @@ import java.util.concurrent.CompletableFuture;
 
 public class MuhtarliklarServiceImpl implements MuhtarliklarService {
 
-    private final ApiClient apiClient;
+  private final ApiClient apiClient;
 
-    public MuhtarliklarServiceImpl(ApiClient apiClient) {
-        this.apiClient = apiClient;
-    }
+  public MuhtarliklarServiceImpl(ApiClient apiClient) {
+    this.apiClient = apiClient;
+  }
 
-    @Override
-    public OnemliYerWrapper<DefaultOnemliYer> getList() {
-        return apiClient.get("/ibb/cbs/muhtarliklar", new TypeReference<OnemliYerWrapper<DefaultOnemliYer>>() {});
-    }
+  @Override
+  public OnemliYerWrapper<DefaultOnemliYer> getList() {
+    return apiClient.get(
+        "/ibb/cbs/muhtarliklar", new TypeReference<OnemliYerWrapper<DefaultOnemliYer>>() {});
+  }
 
-    @Override
-    public CompletableFuture<OnemliYerWrapper<DefaultOnemliYer>> getListAsync() {
-        return apiClient.getAsync("/ibb/cbs/muhtarliklar", new TypeReference<OnemliYerWrapper<DefaultOnemliYer>>() {});
-    }
-
+  @Override
+  public CompletableFuture<OnemliYerWrapper<DefaultOnemliYer>> getListAsync() {
+    return apiClient.getAsync(
+        "/ibb/cbs/muhtarliklar", new TypeReference<OnemliYerWrapper<DefaultOnemliYer>>() {});
+  }
 }

@@ -7,20 +7,19 @@ import java.util.concurrent.CompletableFuture;
 
 public class MetroServiceImpl implements MetroService {
 
-    private final ApiClient apiClient;
+  private final ApiClient apiClient;
 
-    public MetroServiceImpl(ApiClient apiClient) {
-        this.apiClient = apiClient;
-    }
+  public MetroServiceImpl(ApiClient apiClient) {
+    this.apiClient = apiClient;
+  }
 
-    @Override
-    public java.util.List<Object> getIstasyonList() {
-        return apiClient.get("/metro/istasyonlar", new TypeReference<java.util.List<Object>>() {});
-    }
+  @Override
+  public java.util.List<Object> getIstasyonList() {
+    return apiClient.get("/metro/istasyonlar", new TypeReference<java.util.List<Object>>() {});
+  }
 
-    @Override
-    public CompletableFuture<java.util.List<Object>> getIstasyonListAsync() {
-        return apiClient.getAsync("/metro/istasyonlar", new TypeReference<java.util.List<Object>>() {});
-    }
-
+  @Override
+  public CompletableFuture<java.util.List<Object>> getIstasyonListAsync() {
+    return apiClient.getAsync("/metro/istasyonlar", new TypeReference<java.util.List<Object>>() {});
+  }
 }

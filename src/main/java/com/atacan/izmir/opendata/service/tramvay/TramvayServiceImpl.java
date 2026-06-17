@@ -7,32 +7,31 @@ import java.util.concurrent.CompletableFuture;
 
 public class TramvayServiceImpl implements TramvayService {
 
-    private final ApiClient apiClient;
+  private final ApiClient apiClient;
 
-    public TramvayServiceImpl(ApiClient apiClient) {
-        this.apiClient = apiClient;
-    }
+  public TramvayServiceImpl(ApiClient apiClient) {
+    this.apiClient = apiClient;
+  }
 
-    @Override
-    public java.util.List<Object> getHatList() {
-        return apiClient.get("/tramvay/hatlar", new TypeReference<java.util.List<Object>>() {});
-    }
+  @Override
+  public java.util.List<Object> getHatList() {
+    return apiClient.get("/tramvay/hatlar", new TypeReference<java.util.List<Object>>() {});
+  }
 
-    @Override
-    public CompletableFuture<java.util.List<Object>> getHatListAsync() {
-        return apiClient.getAsync("/tramvay/hatlar", new TypeReference<java.util.List<Object>>() {});
-    }
+  @Override
+  public CompletableFuture<java.util.List<Object>> getHatListAsync() {
+    return apiClient.getAsync("/tramvay/hatlar", new TypeReference<java.util.List<Object>>() {});
+  }
 
-    @Deprecated
-    @Override
-    public java.util.List<Object> getSeferList() {
-        return apiClient.get("/tramvay/seferler", new TypeReference<java.util.List<Object>>() {});
-    }
+  @Deprecated
+  @Override
+  public java.util.List<Object> getSeferList() {
+    return apiClient.get("/tramvay/seferler", new TypeReference<java.util.List<Object>>() {});
+  }
 
-    @Deprecated
-    @Override
-    public CompletableFuture<java.util.List<Object>> getSeferListAsync() {
-        return apiClient.getAsync("/tramvay/seferler", new TypeReference<java.util.List<Object>>() {});
-    }
-
+  @Deprecated
+  @Override
+  public CompletableFuture<java.util.List<Object>> getSeferListAsync() {
+    return apiClient.getAsync("/tramvay/seferler", new TypeReference<java.util.List<Object>>() {});
+  }
 }

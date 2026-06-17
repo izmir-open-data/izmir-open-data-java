@@ -7,20 +7,19 @@ import java.util.concurrent.CompletableFuture;
 
 public class IztekServiceImpl implements IztekService {
 
-    private final ApiClient apiClient;
+  private final ApiClient apiClient;
 
-    public IztekServiceImpl(ApiClient apiClient) {
-        this.apiClient = apiClient;
-    }
+  public IztekServiceImpl(ApiClient apiClient) {
+    this.apiClient = apiClient;
+  }
 
-    @Override
-    public Object getAskidaIzmirimKartIstatistik() {
-        return apiClient.get("/iztek/askidaizmirimkart", new TypeReference<Object>() {});
-    }
+  @Override
+  public Object getAskidaIzmirimKartIstatistik() {
+    return apiClient.get("/iztek/askidaizmirimkart", new TypeReference<Object>() {});
+  }
 
-    @Override
-    public CompletableFuture<Object> getAskidaIzmirimKartIstatistikAsync() {
-        return apiClient.getAsync("/iztek/askidaizmirimkart", new TypeReference<Object>() {});
-    }
-
+  @Override
+  public CompletableFuture<Object> getAskidaIzmirimKartIstatistikAsync() {
+    return apiClient.getAsync("/iztek/askidaizmirimkart", new TypeReference<Object>() {});
+  }
 }
