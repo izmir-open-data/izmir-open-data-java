@@ -25,7 +25,7 @@
 
 - **Tam Asenkron Destek:** `OkHttp3` altyapısı ve `CompletableFuture` mimarisi ile non-blocking, yüksek performanslı istekler.
 - **%100 Tip Güvenliği:** API yanıtları Java 17 `record` yapılarına (Immutable POJO) dönüştürülür. Lombok bağımlılığı olmadan temiz ve güvenli veri modelleri.
-- **Kapsamlı Servis Desteği:** ESHOT, İZBAN, Metro, Vapur, BİSİM, İZSU, Otopark, Etkinlikler ve daha fazlası dahil **31 farklı servis** ve 100'den fazla endpoint desteği.
+- **Kapsamlı Servis Desteği:** ESHOT, İZBAN, Metro, Vapur, BİSİM, İZSU, Otopark, Etkinlikler ve daha fazlası dahil **30 farklı servis** ve 100'den fazla endpoint desteği. *(Tüm servislerin tam listesini incelemek için [Servisler Listesi (docs/SERVICES.md)](docs/SERVICES.md) dokümanına göz atın.)*
 - **Dependency Injection (DI) Uyumu:** Spring Boot ve diğer popüler Java framework'leri ile "Constructor Injection" uyumlu Facade yapısı.
 - **Gelişmiş Hata Yönetimi:** HTTP, Network ve JSON hatalarını yöneten temiz, Unchecked Custom Exception (`IzmirApiException`, `IzmirNetworkException`) hiyerarşisi.
 - **Test Edilmiş Altyapı:** MockWebServer kullanılarak otomatize edilmiş JUnit 5 testleri ile %100 rotalama ve HTTP coverage oranı.
