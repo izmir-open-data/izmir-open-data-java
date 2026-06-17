@@ -13,11 +13,13 @@ public class OtoparkServiceImpl implements OtoparkService {
         this.apiClient = apiClient;
     }
 
+    @Deprecated
     @Override
     public java.util.List<Object> getList() {
         return apiClient.get("/izum/otoparklar", new TypeReference<java.util.List<Object>>() {});
     }
 
+    @Deprecated
     @Override
     public CompletableFuture<java.util.List<Object>> getListAsync() {
         return apiClient.getAsync("/izum/otoparklar", new TypeReference<java.util.List<Object>>() {});

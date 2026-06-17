@@ -23,11 +23,13 @@ public class TramvayServiceImpl implements TramvayService {
         return apiClient.getAsync("/tramvay/hatlar", new TypeReference<java.util.List<Object>>() {});
     }
 
+    @Deprecated
     @Override
     public java.util.List<Object> getSeferList() {
         return apiClient.get("/tramvay/seferler", new TypeReference<java.util.List<Object>>() {});
     }
 
+    @Deprecated
     @Override
     public CompletableFuture<java.util.List<Object>> getSeferListAsync() {
         return apiClient.getAsync("/tramvay/seferler", new TypeReference<java.util.List<Object>>() {});
