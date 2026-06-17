@@ -1,0 +1,1 @@
+rootProject.name = "izmir-open-data-java"
