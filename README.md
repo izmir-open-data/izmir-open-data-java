@@ -32,25 +32,56 @@
 
 ## 📦 Kurulum
 
-Proje standart Gradle Kotlin DSL ile yapılandırılmıştır. Kendi projene modül olarak ekleyebilir veya kaynak koddan derleyebilirsin:
+Kütüphane GitHub Packages üzerinde resmi olarak yayınlanmaktadır. Projenize eklemek için aşağıdaki adımları izleyebilirsiniz.
+
+### Gradle (Kotlin DSL)
+`build.gradle.kts` dosyanıza GitHub Packages repository'sini ve bağımlılığı ekleyin:
+
+```kotlin
+repositories {
+    mavenCentral()
+    maven {
+        url = uri("https://maven.pkg.github.com/AtaCanYmc/izmir-open-data-java")
+        credentials {
+            username = System.getenv("GITHUB_ACTOR") // Veya GitHub kullanıcı adınız
+            password = System.getenv("GITHUB_TOKEN") // Veya Personal Access Token (read:packages yetkisine sahip)
+        }
+    }
+}
+
+dependencies {
+    implementation("com.atacan.izmir.opendata:izmir-open-data-java:1.0.0") // En güncel sürümü kullanın
+}
+```
+
+### Maven
+`pom.xml` dosyanıza repository ve dependency tanımlarını ekleyin:
+
+```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/AtaCanYmc/izmir-open-data-java</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>com.atacan.izmir.opendata</groupId>
+        <artifactId>izmir-open-data-java</artifactId>
+        <version>1.0.0</version> <!-- En güncel sürümü kullanın -->
+    </dependency>
+</dependencies>
+```
+
+> **Not:** GitHub Packages'dan kütüphane indirebilmek için Maven veya Gradle ortamınıza GitHub kimlik bilgilerinizi tanımlamanız gerekmektedir.
+
+Eğer kaynak koddan derleyip yerel (local) ortamda kurmak isterseniz:
 
 ```bash
-# Repoyu klonlayın
 git clone https://github.com/AtaCanYmc/izmir-open-data-java.git
 cd izmir-open-data-java
-
-# Gradle ile build alın ve testleri çalıştırın
-./gradlew clean build
-```
-
-Eğer projeyi yerel Maven deponuza (Local Maven Repository) kurmak isterseniz:
-```bash
 ./gradlew publishToMavenLocal
-```
-
-Daha sonra kendi Java/Spring Boot projenizin `build.gradle` (veya `pom.xml`) dosyasına ekleyebilirsiniz:
-```kotlin
-implementation("com.atacan.izmir.opendata:izmir-open-data-java:1.0.0-SNAPSHOT")
 ```
 
 ## 📖 Temel Kullanım
