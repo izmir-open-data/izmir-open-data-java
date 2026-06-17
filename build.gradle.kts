@@ -40,7 +40,20 @@ dependencies {
 }
 
 tasks.test {
-    useJUnitPlatform()
+    useJUnitPlatform {
+        excludeTags("live")
+    }
+    testLogging {
+        showStandardStreams = true
+    }
+}
+
+tasks.register<Test>("liveTest") {
+    description = "Runs live API tests against the real İzmir Open Data servers"
+    group = "verification"
+    useJUnitPlatform {
+        includeTags("live")
+    }
     testLogging {
         showStandardStreams = true
     }

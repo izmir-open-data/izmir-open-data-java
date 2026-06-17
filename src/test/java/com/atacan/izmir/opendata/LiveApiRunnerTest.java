@@ -1,11 +1,13 @@
 package com.atacan.izmir.opendata;
 
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
+@Tag("live")
 public class LiveApiRunnerTest {
 
     @Test
