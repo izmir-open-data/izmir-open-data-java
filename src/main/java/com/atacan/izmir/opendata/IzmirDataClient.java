@@ -1,7 +1,9 @@
 package com.atacan.izmir.opendata;
 
+import com.atacan.izmir.opendata.monitoring.HealthReport;
 import com.atacan.izmir.opendata.service.afetler.AfetlerService;
 import com.atacan.izmir.opendata.service.bisim.BisimService;
+import com.atacan.izmir.opendata.service.ckan.CkanService;
 import com.atacan.izmir.opendata.service.cografi.CografiService;
 import com.atacan.izmir.opendata.service.eczaneler.EczanelerService;
 import com.atacan.izmir.opendata.service.egitim.EgitimService;
@@ -91,4 +93,10 @@ public interface IzmirDataClient {
   EczanelerService eczaneler();
 
   EtkinliklerService etkinlikler();
+
+  CkanService ckan();
+
+  void clearCache();
+
+  HealthReport checkHealth();
 }

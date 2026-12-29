@@ -1,10 +1,14 @@
 package com.atacan.izmir.opendata;
 
 import com.atacan.izmir.opendata.client.ApiClient;
+import com.atacan.izmir.opendata.monitoring.HealthChecker;
+import com.atacan.izmir.opendata.monitoring.HealthReport;
 import com.atacan.izmir.opendata.service.afetler.AfetlerService;
 import com.atacan.izmir.opendata.service.afetler.AfetlerServiceImpl;
 import com.atacan.izmir.opendata.service.bisim.BisimService;
 import com.atacan.izmir.opendata.service.bisim.BisimServiceImpl;
+import com.atacan.izmir.opendata.service.ckan.CkanService;
+import com.atacan.izmir.opendata.service.ckan.CkanServiceImpl;
 import com.atacan.izmir.opendata.service.cografi.CografiService;
 import com.atacan.izmir.opendata.service.cografi.CografiServiceImpl;
 import com.atacan.izmir.opendata.service.eczaneler.EczanelerService;
@@ -64,6 +68,7 @@ import com.atacan.izmir.opendata.service.wizmirnet.WizmirnetServiceImpl;
 
 class IzmirDataClientImpl implements IzmirDataClient {
 
+  private final ApiClient apiClient;
   private final PlajService plajService;
   private final SosyalService sosyalService;
   private final BisimService bisimService;
@@ -94,8 +99,10 @@ class IzmirDataClientImpl implements IzmirDataClient {
   private final EgitimService egitimService;
   private final EczanelerService eczanelerService;
   private final EtkinliklerService etkinliklerService;
+  private final CkanService ckanService;
 
   public IzmirDataClientImpl(ApiClient apiClient) {
+    this.apiClient = apiClient;
     this.plajService = new PlajServiceImpl(apiClient);
     this.sosyalService = new SosyalServiceImpl(apiClient);
     this.bisimService = new BisimServiceImpl(apiClient);
@@ -126,6 +133,7 @@ class IzmirDataClientImpl implements IzmirDataClient {
     this.egitimService = new EgitimServiceImpl(apiClient);
     this.eczanelerService = new EczanelerServiceImpl(apiClient);
     this.etkinliklerService = new EtkinliklerServiceImpl(apiClient);
+    this.ckanService = new CkanServiceImpl(apiClient);
   }
 
   @Override
@@ -276,5 +284,20 @@ class IzmirDataClientImpl implements IzmirDataClient {
   @Override
   public EtkinliklerService etkinlikler() {
     return this.etkinliklerService;
+  }
+
+  @Override
+  public CkanService ckan() {
+    return this.ckanService;
+  }
+
+  @Override
+  public void clearCache() {
+    this.apiClient.clearCache();
+  }
+
+  @Override
+  public HealthReport checkHealth() {
+    return new HealthChecker(this).checkAll();
   }
 }

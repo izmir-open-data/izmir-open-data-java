@@ -1,0 +1,7 @@
+# izmir-open-data-java
+
+> Asynchronous Java 17 Records SDK for Izmir Metropolitan Municipality Open Data APIs and CKAN v3.
+
+- Docs: https://izmir-open-data.github.io/izmir-open-data-java/
+- Repository: https://github.com/izmir-open-data/izmir-open-data-java
+- Organization Portal: https://izmir-open-data.github.io/

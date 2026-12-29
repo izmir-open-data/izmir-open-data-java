@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>izmir-open-data-java — Java 17 SDK</title>
+  <meta name="description" content="İzmir Büyükşehir Belediyesi açık veri servisleri için Java 17 Records tabanlı asenkron ve tip güvenli SDK.">
+  <link rel="canonical" href="https://izmir-open-data.github.io/izmir-open-data-java/">
+  <link rel="icon" type="image/svg+xml" href="https://izmir-open-data.github.io/assets/avatar.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="https://izmir-open-data.github.io/" class="brand">
+        <img src="https://izmir-open-data.github.io/assets/avatar.svg" alt="" width="30" height="30">
+        <span>izmir-open-data-java</span>
+        <span class="ver">v1.0.0</span><!-- x-release-please-version -->
+      </a>
+      <nav class="nav">
+        <a href="https://izmir-open-data.github.io/">Org Portalı</a>
+        <a href="#quickstart">Hızlı Başlangıç</a>
+        <a href="#features">Özellikler</a>
+        <a href="https://github.com/izmir-open-data/izmir-open-data-java" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="hero">
+      <div class="eyebrow">Java 17 Records · OkHttp3 · Jackson · CompletableFuture</div>
+      <h1>İzmir Açık Veri için kurumsal Java 17 SDK.</h1>
+      <p class="lead">
+        31 belediye servisi, CKAN v3 sorgu oluşturucu, TTL bellek önbelleği, Retry-After destekli üstel geri çekilme,
+        GeoJSON dönüştürücü ve sağlık kontrolü tek pakette.
+      </p>
+      <div class="actions">
+        <a href="#quickstart" class="btn-primary">Hızlı Başlangıç</a>
+        <a href="https://github.com/izmir-open-data/izmir-open-data-java/blob/main/docs/SERVICES.md" class="btn-secondary" target="_blank" rel="noopener noreferrer">Servis Listesi</a>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section">
+      <h2>Hızlı Başlangıç</h2>
+      <pre><code>IzmirDataClient client = IzmirDataClientBuilder.builder()
+    .timeout(Duration.ofSeconds(15))
+    .cache(true)
+    .retry(true)
+    .build();
+
+var eczaneler = client.eczaneler().getNobetciList();
+var paketler = client.ckan().searchPackages("otopark", 5, 0);
+var health = client.checkHealth();</code></pre>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Özellikler</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>CKAN v3 + CkanQueryBuilder</h3>
+          <p><code>acikveri.bizizmir.com</code> üzerinde paket arama, listeleme ve filtreli Datastore sorguları.</p>
+        </article>
+        <article class="card">
+          <h3>TTL MemoryCache &amp; Retry</h3>
+          <p>İş parçacığı güvenli FIFO önbellek ve HTTP 429/5xx için <code>Retry-After</code> destekli <code>RetryInterceptor</code>.</p>
+        </article>
+        <article class="card">
+          <h3>GeoJSON &amp; HealthChecker</h3>
+          <p>RFC 7946 <code>GeoJsonConverter</code> ve upstream erişilebilirlik / gecikme raporu üreten <code>checkHealth()</code>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Apache-2.0 · <a href="https://izmir-open-data.github.io/">İzmir Open Data</a>
+    </div>
+  </footer>
+</body>
+</html>

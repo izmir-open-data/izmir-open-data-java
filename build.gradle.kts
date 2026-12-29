@@ -82,7 +82,7 @@ publishing {
             pom {
                 name.set("Izmir Open Data Java SDK")
                 description.set("Asynchronous Java Client for Izmir Metropolitan Municipality Open Data Portal")
-                url.set("https://github.com/atacanymc/izmir-open-data-java")
+                url.set("https://github.com/izmir-open-data/izmir-open-data-java")
 
                 licenses {
                     license {
@@ -99,9 +99,9 @@ publishing {
                 }
 
                 scm {
-                    connection.set("scm:git:git://github.com/atacanymc/izmir-open-data-java.git")
-                    developerConnection.set("scm:git:ssh://github.com:atacanymc/izmir-open-data-java.git")
-                    url.set("https://github.com/atacanymc/izmir-open-data-java/")
+                    connection.set("scm:git:git://github.com/izmir-open-data/izmir-open-data-java.git")
+                    developerConnection.set("scm:git:ssh://github.com:izmir-open-data/izmir-open-data-java.git")
+                    url.set("https://github.com/izmir-open-data/izmir-open-data-java/")
                 }
             }
         }
@@ -110,7 +110,7 @@ publishing {
     repositories {
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/atacanymc/izmir-open-data-java")
+            url = uri("https://maven.pkg.github.com/izmir-open-data/izmir-open-data-java")
             credentials {
                 username = System.getenv("GITHUB_ACTOR")
                 password = System.getenv("GITHUB_TOKEN")

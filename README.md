@@ -1,142 +1,103 @@
-<h1 align="center">İzmir Open Data · Java SDK</h1>
+# izmir-open-data-java
 
-<p align="center">
-  <i>İzmir Büyükşehir Belediyesi Açık Veri Portalı ve Open API servisleri için modern, asenkron ve tip güvenli (Java 17 Records) Enterprise Java İstemcisi.</i>
-</p>
+İzmir Büyükşehir Belediyesi Açık Veri Portalı (`acikveri.bizizmir.com`) ve Open API (`openapi.izmir.bel.tr`) servisleri için Java 17 `record` tabanlı, asenkron ve tip güvenli SDK.
 
-<p align="center">
-  <a href="https://java.com">
-    <img src="https://img.shields.io/badge/Java-17%2B-blue.svg?logo=java&logoColor=white" alt="Java 17+">
-  </a>
-  <a href="https://gradle.org">
-    <img src="https://img.shields.io/badge/Gradle-Kotlin%20DSL-02303A.svg?logo=gradle&logoColor=white" alt="Gradle">
-  </a>
-  <a href="https://square.github.io/okhttp/">
-    <img src="https://img.shields.io/badge/OkHttp-4.12.0-success.svg?logo=square&logoColor=white" alt="OkHttp 3">
-  </a>
-  <a href="https://github.com/FasterXML/jackson">
-    <img src="https://img.shields.io/badge/Jackson-JSON-orange.svg" alt="Jackson JSON">
-  </a>
-</p>
+[![CI Pipeline](https://github.com/izmir-open-data/izmir-open-data-java/actions/workflows/ci.yml/badge.svg)](https://github.com/izmir-open-data/izmir-open-data-java/actions/workflows/ci.yml)
+[![Pages Deployment](https://github.com/izmir-open-data/izmir-open-data-java/actions/workflows/pages.yml/badge.svg)](https://github.com/izmir-open-data/izmir-open-data-java/actions/workflows/pages.yml)
+[![Java 17+](https://img.shields.io/badge/Java-17%2B-0284c7.svg)](https://adoptium.net/)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
+[Türkçe](README.md) | [English](README.en.md) | [Web Sitesi](https://izmir-open-data.github.io/izmir-open-data-java/) | [Organizasyon Portalı](https://izmir-open-data.github.io/)
 
 ---
 
-## 🚀 Özellikler
+## Özellikler
 
-- **Tam Asenkron Destek:** `OkHttp3` altyapısı ve `CompletableFuture` mimarisi ile non-blocking, yüksek performanslı istekler.
-- **%100 Tip Güvenliği:** API yanıtları Java 17 `record` yapılarına (Immutable POJO) dönüştürülür. Lombok bağımlılığı olmadan temiz ve güvenli veri modelleri.
-- **Kapsamlı Servis Desteği:** ESHOT, İZBAN, Metro, Vapur, BİSİM, İZSU, Otopark, Etkinlikler ve daha fazlası dahil **30 farklı servis** ve 100'den fazla endpoint desteği. *(Tüm servislerin tam listesini incelemek için [Servisler Listesi (docs/SERVICES.md)](docs/SERVICES.md) dokümanına göz atın.)*
-- **Dependency Injection (DI) Uyumu:** Spring Boot ve diğer popüler Java framework'leri ile "Constructor Injection" uyumlu Facade yapısı.
-- **Gelişmiş Hata Yönetimi:** HTTP, Network ve JSON hatalarını yöneten temiz, Unchecked Custom Exception (`IzmirApiException`, `IzmirNetworkException`) hiyerarşisi.
-- **Test Edilmiş Altyapı:** MockWebServer kullanılarak otomatize edilmiş JUnit 5 testleri ile %100 rotalama ve HTTP coverage oranı.
+- **31 Servis Ad Alanı:** ESHOT, İZBAN, Metro, Tramvay, Vapur, BİSİM, İZSU, Nöbetçi Eczaneler, Otopark, CBS, Etkinlikler ve **CKAN v3 (`ckan()`)**.
+- **Akıcı CKAN Sorgu Oluşturucu:** `CkanQueryBuilder` ile `where`, `search`, `sort`, `fields` ve `page` destekli Datastore sorguları.
+- **Kararlılık Katmanı:** İş parçacığı güvenli TTL `MemoryCache`, `Retry-After` ve jitter destekli `RetryInterceptor`, SSRF/path-traversal koruması ve `checkHealth()` sağlık kontrolü.
+- **RFC 7946 GeoJSON Dönüştürücü:** `GeoJsonConverter` ile Türkçe virgüllü koordinatları ve belediye alan adlarını (`BOYLAM`/`ENLEM`, `LokasyonX`/`LokasyonY`) standart `FeatureCollection` yapısına dönüştürme.
+- **Java 17 Records ve Asenkron API:** OkHttp3 + Jackson + `CompletableFuture` ile değişmez DTO modelleri.
 
-## 📦 Kurulum
-
-Kütüphane GitHub Packages üzerinde resmi olarak yayınlanmaktadır. Projenize eklemek için aşağıdaki adımları izleyebilirsiniz.
+## Kurulum
 
 ### Gradle (Kotlin DSL)
-`build.gradle.kts` dosyanıza GitHub Packages repository'sini ve bağımlılığı ekleyin:
 
 ```kotlin
 repositories {
     mavenCentral()
     maven {
-        url = uri("https://maven.pkg.github.com/AtaCanYmc/izmir-open-data-java")
+        url = uri("https://maven.pkg.github.com/izmir-open-data/izmir-open-data-java")
         credentials {
-            username = System.getenv("GITHUB_ACTOR") // Veya GitHub kullanıcı adınız
-            password = System.getenv("GITHUB_TOKEN") // Veya Personal Access Token (read:packages yetkisine sahip)
+            username = System.getenv("GITHUB_ACTOR")
+            password = System.getenv("GITHUB_TOKEN")
         }
     }
 }
 
 dependencies {
-    implementation("com.atacan.izmir.opendata:izmir-open-data-java:1.0.0") // En güncel sürümü kullanın
+    implementation("com.atacan.izmir.opendata:izmir-open-data-java:1.0.0")
 }
 ```
 
-### Maven
-`pom.xml` dosyanıza repository ve dependency tanımlarını ekleyin:
-
-```xml
-<repositories>
-    <repository>
-        <id>github</id>
-        <url>https://maven.pkg.github.com/AtaCanYmc/izmir-open-data-java</url>
-    </repository>
-</repositories>
-
-<dependencies>
-    <dependency>
-        <groupId>com.atacan.izmir.opendata</groupId>
-        <artifactId>izmir-open-data-java</artifactId>
-        <version>1.0.0</version> <!-- En güncel sürümü kullanın -->
-    </dependency>
-</dependencies>
-```
-
-> **Not:** GitHub Packages'dan kütüphane indirebilmek için Maven veya Gradle ortamınıza GitHub kimlik bilgilerinizi tanımlamanız gerekmektedir.
-
-Eğer kaynak koddan derleyip yerel (local) ortamda kurmak isterseniz:
+### Yerel Kurulum
 
 ```bash
-git clone https://github.com/AtaCanYmc/izmir-open-data-java.git
+git clone https://github.com/izmir-open-data/izmir-open-data-java.git
 cd izmir-open-data-java
 ./gradlew publishToMavenLocal
 ```
 
-## 📖 Temel Kullanım
-
-SDK, modern ve akıcı bir **Builder** desenine sahiptir.
+## Hızlı Başlangıç
 
 ```java
 import com.atacan.izmir.opendata.IzmirDataClient;
 import com.atacan.izmir.opendata.IzmirDataClientBuilder;
+import java.time.Duration;
 
 public class Main {
-    public static void main(String[] args) {
-        
-        // 1. Client'ı İnşa Et (Opsiyonel olarak timeout ve API Key verebilirsiniz)
-        IzmirDataClient client = IzmirDataClientBuilder.builder()
-                .apiKey("YOUR_API_KEY_HERE") // Gerekliyse
-                .build();
+  public static void main(String[] args) {
+    IzmirDataClient client = IzmirDataClientBuilder.builder()
+        .timeout(Duration.ofSeconds(15))
+        .cache(true)
+        .retry(true)
+        .build();
 
-        // 2. Senkron Kullanım Örneği (BİSİM)
-        var istasyonlar = client.bisim().getIstasyonList();
-        System.out.println("Toplam BİSİM İstasyonu: " + istasyonlar.kayitlar().size());
+    // Nöbetçi eczaneler (senkron)
+    var eczaneler = client.eczaneler().getNobetciList();
+    System.out.println("Nöbetçi eczane sayısı: " + eczaneler.size());
 
-        // 3. Asenkron Kullanım Örneği (ESHOT)
-        client.eshot().getHatlarAsync().thenAccept(hatlar -> {
-            System.out.println("Asenkron Çekilen ESHOT Hatları: " + hatlar.size());
-        }).exceptionally(ex -> {
-            System.err.println("Hata oluştu: " + ex.getMessage());
-            return null;
-        });
+    // ESHOT hatları (asenkron)
+    client.eshot().getHatlarAsync().thenAccept(hatlar ->
+        System.out.println("ESHOT hat sayısı: " + hatlar.size())
+    ).join();
 
-        // 4. Farklı Servislere Erişim
-        // client.metro()...
-        // client.izsu()...
-        // client.vapur()...
-    }
+    // CKAN kataloğu ve Datastore sorgusu
+    var paketler = client.ckan().searchPackages("otopark", 5, 0);
+    System.out.println("Bulunan veri seti: " + paketler.count());
+
+    // Upstream sağlık kontrolü
+    var health = client.checkHealth();
+    System.out.println("Durum: " + health.overallStatus());
+  }
 }
 ```
 
-## 🏗️ Mimari ve Tasarım (Docs)
+## Dokümantasyon
 
-Kütüphane kodlarının SOLID prensiplerine uygun olarak nasıl tasarlandığını inceleyebilirsiniz:
+- [Servisler Listesi](docs/SERVICES.md)
+- [Yol Haritası](ROADMAP.md)
+- [Değişiklik Günlüğü](CHANGELOG.md)
+- [Geliştirici Rehberi](AGENTS.md)
 
-1. **Facade Deseni:** Kullanıcılar sadece `IzmirDataClient` arayüzü ile muhatap olur. Karmaşık HTTP istek motoru (`ApiClient`) ve alt servisler (`eshot()`, `izsu()`) arkada kapsüllenmiştir.
-2. **Immutable Modeller:** Tüm veri taşıma objeleri (DTO'lar) Java 17 `record` olarak tanımlanmıştır. Bu sayede veriler değiştirilemez (Thread-Safe) ve öngörülebilir kalır.
-3. **Mock Testleri:** Servislerin doğru URL ve HTTP metotlarına istek attığından emin olmak için her endpoint OkHttp `MockWebServer` ile test edilmiştir.
-
-## 🧪 Testler ve Geliştirme
-
-Projedeki tüm API çağrı yapıları (30 farklı servis) otomatik test edilmektedir.
+## Geliştirme ve Test
 
 ```bash
-# Tüm JUnit 5 testlerini çalıştır
-./gradlew test
+./gradlew spotlessCheck checkstyleMain checkstyleTest
+./gradlew test       # Çevrimdışı JUnit 5 + MockWebServer testleri
+./gradlew liveTest   # Canlı belediye API testleri
 ```
 
-## 📄 Lisans
+## Lisans
 
-Bu proje **Apache License 2.0** altında lisanslanmıştır. Daha fazla bilgi için `LICENSE` dosyasına bakabilirsiniz.
+[Apache-2.0](LICENSE)
