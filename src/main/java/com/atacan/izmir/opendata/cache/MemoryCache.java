@@ -51,8 +51,7 @@ public class MemoryCache implements CacheProvider {
 
   @Override
   public synchronized void put(String key, Object value, Duration ttl) {
-    Duration effectiveTtl =
-        (ttl != null && !ttl.isNegative() && !ttl.isZero()) ? ttl : defaultTtl;
+    Duration effectiveTtl = (ttl != null && !ttl.isNegative() && !ttl.isZero()) ? ttl : defaultTtl;
     long expiresAtMs = System.currentTimeMillis() + effectiveTtl.toMillis();
 
     if (store.size() >= maxItems && !store.containsKey(key)) {

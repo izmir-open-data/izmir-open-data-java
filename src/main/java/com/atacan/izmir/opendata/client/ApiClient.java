@@ -42,8 +42,7 @@ public class ApiClient {
     this.httpClient = httpClient;
     this.objectMapper = objectMapper;
     this.baseUrl = trimTrailingSlash(baseUrl);
-    this.ckanBaseUrl =
-        trimTrailingSlash(ckanBaseUrl != null ? ckanBaseUrl : DEFAULT_CKAN_BASE_URL);
+    this.ckanBaseUrl = trimTrailingSlash(ckanBaseUrl != null ? ckanBaseUrl : DEFAULT_CKAN_BASE_URL);
     this.cache = cache;
   }
 
@@ -86,8 +85,7 @@ public class ApiClient {
             });
   }
 
-  public <T> T getCkan(
-      String action, Map<String, Object> params, TypeReference<T> responseType) {
+  public <T> T getCkan(String action, Map<String, Object> params, TypeReference<T> responseType) {
     String url = buildCkanUrl(action, params);
     String cacheKey = "CKAN:" + url;
     Optional<T> cached = getFromCache(cacheKey);
@@ -179,8 +177,7 @@ public class ApiClient {
     }
   }
 
-  private <T> T executeRequest(
-      Request request, TypeReference<T> responseType, boolean unwrapCkan) {
+  private <T> T executeRequest(Request request, TypeReference<T> responseType, boolean unwrapCkan) {
     try (Response response = httpClient.newCall(request).execute()) {
       return handleResponse(response, responseType, unwrapCkan);
     } catch (IOException e) {
@@ -219,8 +216,8 @@ public class ApiClient {
     return future;
   }
 
-  private <T> T handleResponse(
-      Response response, TypeReference<T> responseType, boolean unwrapCkan) throws IOException {
+  private <T> T handleResponse(Response response, TypeReference<T> responseType, boolean unwrapCkan)
+      throws IOException {
     int statusCode = response.code();
     String responseBody = response.body() != null ? response.body().string() : "";
 

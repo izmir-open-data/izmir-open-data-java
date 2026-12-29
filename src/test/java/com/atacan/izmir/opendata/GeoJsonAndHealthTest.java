@@ -52,7 +52,8 @@ class GeoJsonAndHealthTest {
         new MockResponse().setBody("{\"success\":true,\"result\":[\"a\"]}").setResponseCode(200));
 
     String base = mockWebServer.url("/").toString();
-    IzmirDataClient client = IzmirDataClientBuilder.builder().baseUrl(base).ckanBaseUrl(base).build();
+    IzmirDataClient client =
+        IzmirDataClientBuilder.builder().baseUrl(base).ckanBaseUrl(base).build();
 
     HealthReport report = client.checkHealth();
     assertNotNull(report.checkedAt());

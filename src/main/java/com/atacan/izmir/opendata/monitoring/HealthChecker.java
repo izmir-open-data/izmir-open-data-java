@@ -25,7 +25,8 @@ public class HealthChecker {
 
   public HealthReport checkAll() {
     List<ProbeResult> results = new ArrayList<>();
-    results.add(runProbe("eczaneler.getNobetciList", () -> client.eczaneler().getNobetciList().size()));
+    results.add(
+        runProbe("eczaneler.getNobetciList", () -> client.eczaneler().getNobetciList().size()));
     results.add(runProbe("ckan.listPackages", () -> client.ckan().listPackages(5, 0).size()));
 
     int healthy = 0;
@@ -55,7 +56,8 @@ public class HealthChecker {
     try {
       Integer count = countSupplier.get();
       long latency = System.currentTimeMillis() - start;
-      HealthStatus status = latency > slowThresholdMs ? HealthStatus.DEGRADED : HealthStatus.HEALTHY;
+      HealthStatus status =
+          latency > slowThresholdMs ? HealthStatus.DEGRADED : HealthStatus.HEALTHY;
       return new ProbeResult(name, status, latency, count, null);
     } catch (Exception e) {
       long latency = System.currentTimeMillis() - start;

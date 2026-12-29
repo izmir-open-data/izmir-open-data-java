@@ -57,7 +57,12 @@ public final class GeoJsonConverter {
       lon = normalizeCoordinate(item.containsKey("lng") ? item.get("lng") : item.get("lon"));
     }
 
-    if (lon != null && lat != null && lon >= -180.0 && lon <= 180.0 && lat >= -90.0 && lat <= 90.0) {
+    if (lon != null
+        && lat != null
+        && lon >= -180.0
+        && lon <= 180.0
+        && lat >= -90.0
+        && lat <= 90.0) {
       return new double[] {lon, lat};
     }
     return null;
